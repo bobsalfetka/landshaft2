@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLORA — Ландшафтный дизайн</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:    #F6F3EE;
+  --sand:  #EDE6D8;
+  --paper: #E5DDD0;
+  --forest:#1B3A1E;
+  --sage:  #517854;
+  --sage-l:#93B896;
+  --terra: #BF5232;
+  --ink:   #161A16;
+  --mid:   #5E6158;
+  --line:  rgba(27,58,30,.1);
+  --lineb: rgba(27,58,30,.18);
+}
+
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;cursor:none}
+
+/* ── CURSOR ── */
+#c{width:8px;height:8px;border-radius:50%;background:var(--terra);position:fixed;top:0;left:0;pointer-events:none;z-index:9999;mix-blend-mode:multiply;transition:width .2s,height .2s,border-radius .3s}
+#cr{width:36px;height:36px;border:1px solid var(--terra);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:all .06s linear}
+#c.h{width:52px;height:52px;border-radius:4px;background:rgba(191,82,50,.12)}
+#cr.h{opacity:0}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:28px 72px;display:flex;align-items:center;justify-content:space-between;transition:padding .4s, background .4s}
+nav::after{content:'';position:absolute;bottom:0;left:72px;right:72px;height:1px;background:var(--line);transition:opacity .4s}
+nav.s{padding:16px 72px;background:rgba(246,243,238,.92);backdrop-filter:blur(16px)}
+.logo{font-family:'DM Serif Display',serif;font-size:22px;font-style:italic;color:var(--forest);text-decoration:none;letter-spacing:.04em}
+.nav-r{display:flex;align-items:center;gap:48px}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--forest)}
+.nav-cta{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:10px 26px;background:var(--forest);color:var(--bg);border:none;cursor:none;transition:background .25s}
+.nav-cta:hover{background:var(--sage)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;background:var(--bg)}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background:radial-gradient(ellipse 60% 80% at 80% 50%, rgba(147,184,150,.12) 0%, transparent 70%)}
+
+.hero-l{display:flex;flex-direction:column;justify-content:center;padding:140px 72px 80px;position:relative;z-index:2}
+.h-pretag{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--sage);margin-bottom:40px;display:flex;align-items:center;gap:14px;
+  clip-path:inset(0 0 100% 0);animation:clipUp .7s .2s cubic-bezier(.16,1,.3,1) forwards}
+.h-pretag::after{content:'';flex:1;height:1px;background:var(--sage-l);opacity:.5}
+
+.hero-headline{margin-bottom:32px}
+.hl-row{overflow:hidden}
+.hl-inner{display:block;
+  clip-path:inset(0 0 100% 0);animation:clipUp .8s cubic-bezier(.16,1,.3,1) forwards}
+.hl-r1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(54px,7vw,96px);font-weight:700;letter-spacing:-.02em;line-height:1;color:var(--ink);animation-delay:.35s}
+.hl-r2{font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(50px,6.5vw,90px);font-weight:400;line-height:1.05;color:var(--forest);animation-delay:.5s}
+.hl-r3{font-family:'Barlow Condensed',sans-serif;font-size:clamp(54px,7vw,96px);font-weight:300;letter-spacing:.04em;line-height:1;color:var(--sage);animation-delay:.65s}
+
+.hero-desc{font-size:15px;font-weight:300;line-height:1.9;color:var(--mid);max-width:400px;margin-bottom:52px;
+  clip-path:inset(0 0 100% 0);animation:clipUp .7s .85s cubic-bezier(.16,1,.3,1) forwards}
+
+.hero-actions{display:flex;align-items:center;gap:28px;
+  clip-path:inset(0 0 100% 0);animation:clipUp .7s 1s cubic-bezier(.16,1,.3,1) forwards}
+.btn-fill{background:var(--terra);color:#fff;padding:16px 40px;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .25s,transform .2s;cursor:none}
+.btn-fill:hover{background:var(--forest);transform:translateY(-2px)}
+.btn-line{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--forest);text-decoration:none;display:flex;align-items:center;gap:10px;transition:gap .3s}
+.btn-line span{display:inline-block;transition:transform .2s}
+.btn-line:hover{gap:16px}
+.btn-line:hover span{transform:translateX(4px)}
+
+.hero-footnote{margin-top:72px;padding-top:28px;border-top:1px solid var(--line);display:flex;gap:40px;
+  clip-path:inset(0 0 100% 0);animation:clipUp .7s 1.15s cubic-bezier(.16,1,.3,1) forwards}
+.hfn{display:flex;flex-direction:column}
+.hfn-n{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;color:var(--forest);line-height:1}
+.hfn-l{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-top:4px}
+
+/* ── BOTANICAL SVG RIGHT ── */
+.hero-r{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-r::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 50%, rgba(232,225,212,.6) 0%, transparent 80%)}
+.botanical-wrap{position:relative;z-index:1;width:min(480px,90%);
+  opacity:0;animation:fadeIn .5s 1.3s forwards}
+.botanical-wrap svg{width:100%;height:auto}
+
+/* SVG path animation */
+.bp{fill:none;stroke:var(--forest);stroke-linecap:round;stroke-linejoin:round}
+.bp1{stroke-width:1.4;stroke-dasharray:800;stroke-dashoffset:800;animation:draw 2.5s 1.4s ease forwards}
+.bp2{stroke-width:1;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2s 1.8s ease forwards}
+.bp3{stroke-width:.8;stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.8s 2.1s ease forwards}
+.bp4{stroke-width:.7;stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.5s 2.4s ease forwards}
+.bp5{stroke-width:.6;stroke-dasharray:250;stroke-dashoffset:250;animation:draw 1.4s 2.7s ease forwards}
+.bp-c{fill:none;stroke:var(--sage-l);stroke-width:.5;stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 3.5s 1.3s ease forwards;opacity:.5}
+.bp-d{fill:var(--sage);stroke:none;opacity:0;animation:fadeIn .5s 3.2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ── MARQUEE ── */
+.mqr{overflow:hidden;border-top:1px solid var(--lineb);border-bottom:1px solid var(--lineb);background:var(--sand);padding:15px 0}
+.mqr-t{display:flex;animation:mqr 22s linear infinite;white-space:nowrap}
+.mqr-t:hover{animation-play-state:paused}
+.mi{font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);padding:0 52px;flex-shrink:0}
+.md{color:var(--terra)}
+
+/* ── ABOUT / MANIFESTO ── */
+.manifesto{padding:100px 72px;text-align:center;background:var(--bg);position:relative;overflow:hidden}
+.manifesto-inner{max-width:900px;margin:0 auto;position:relative;z-index:1}
+.mf-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--sage);margin-bottom:32px}
+.mf-q{font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(28px,4vw,54px);font-weight:400;line-height:1.4;color:var(--forest);margin-bottom:36px}
+.mf-q em{font-style:normal;color:var(--terra)}
+.mf-line{width:60px;height:1px;background:var(--terra);margin:0 auto}
+
+.mf-bg-text{position:absolute;font-family:'Barlow Condensed',sans-serif;font-size:20vw;font-weight:700;color:rgba(81,120,84,.04);letter-spacing:-.02em;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;z-index:0}
+
+/* ── SERVICES ACCORDION ── */
+.accordion-sec{background:var(--sand);padding:100px 72px}
+.acc-head{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-bottom:72px;align-items:end}
+.acc-head p{font-size:15px;font-weight:300;line-height:1.9;color:var(--mid)}
+.acc-list{border-top:1px solid var(--lineb)}
+.acc-item{border-bottom:1px solid var(--lineb)}
+.acc-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;padding:32px 0;background:transparent;border:none;cursor:none;text-align:left;transition:padding .3s}
+.acc-trigger:hover .acc-t-label,.acc-item.open .acc-t-label{color:var(--forest)}
+.acc-t-num{font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:.15em;color:var(--sage-l);font-weight:400;min-width:48px}
+.acc-t-label{font-family:'DM Serif Display',serif;font-size:clamp(22px,3vw,34px);font-weight:400;color:var(--ink);flex:1;transition:color .2s}
+.acc-item.open .acc-t-label{font-style:italic;color:var(--forest)}
+.acc-t-price{font-family:'Barlow Condensed',sans-serif;font-size:15px;letter-spacing:.06em;color:var(--mid);margin-right:32px;transition:color .3s}
+.acc-item.open .acc-t-price{color:var(--terra)}
+.acc-t-icon{width:38px;height:38px;border:1px solid var(--lineb);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--forest);transition:transform .4s, background .3s}
+.acc-item.open .acc-t-icon{transform:rotate(45deg);background:var(--forest);color:var(--bg);border-color:var(--forest)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)}
+.acc-item.open .acc-body{max-height:300px}
+.acc-content{padding:0 0 40px 48px;display:grid;grid-template-columns:1.2fr 1fr;gap:60px}
+.acc-desc{font-size:14px;line-height:1.9;font-weight:300;color:var(--mid)}
+.acc-includes{display:flex;flex-direction:column;gap:10px}
+.acc-inc-item{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mid)}
+.acc-inc-item::before{content:'';display:block;width:4px;height:4px;border-radius:50%;background:var(--sage);flex-shrink:0}
+
+/* ── WORKS ── */
+.works{padding:100px 0 100px 72px;background:var(--bg);overflow:hidden}
+.works-head{display:flex;justify-content:space-between;align-items:flex-end;padding-right:72px;margin-bottom:56px}
+.works-head p{font-size:14px;color:var(--mid);font-weight:300;max-width:300px;line-height:1.8}
+.works-scroll{display:flex;gap:20px;overflow-x:auto;padding-right:72px;padding-bottom:4px;cursor:grab;-webkit-overflow-scrolling:touch}
+.works-scroll:active{cursor:grabbing}
+.works-scroll::-webkit-scrollbar{height:2px}
+.works-scroll::-webkit-scrollbar-track{background:var(--paper)}
+.works-scroll::-webkit-scrollbar-thumb{background:var(--sage-l)}
+.wcard{flex-shrink:0;width:380px;position:relative;overflow:hidden;cursor:none}
+.wcard:nth-child(even){margin-top:48px}
+.wcard-img{height:320px;position:relative;overflow:hidden}
+.wcard-img-inner{position:absolute;inset:0;transition:transform .7s ease}
+.wcard:hover .wcard-img-inner{transform:scale(1.05)}
+.wcard-overlay{position:absolute;inset:0;background:linear-gradient(to top, rgba(27,58,30,.7) 0%, transparent 50%);opacity:0;transition:opacity .4s}
+.wcard:hover .wcard-overlay{opacity:1}
+.wcard-info{padding:24px 0 0}
+.wcard-title{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:var(--ink);margin-bottom:6px}
+.wcard-meta{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.wcard-tag{position:absolute;top:20px;left:20px;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--bg);color:var(--forest);padding:5px 14px;opacity:0;transform:translateY(-4px);transition:all .3s}
+.wcard:hover .wcard-tag{opacity:1;transform:none}
+
+/* gradients for work cards */
+.wg1{background:linear-gradient(145deg,#C8D8C8,#A8BEA8,#88A888)}
+.wg2{background:linear-gradient(145deg,#D8D0BE,#C4B898,#A8987A)}
+.wg3{background:linear-gradient(145deg,#BDD0C0,#9AB89E,#7AA07E)}
+.wg4{background:linear-gradient(145deg,#C8C8B8,#B0B098,#989870)}
+.wg5{background:linear-gradient(145deg,#D0C8BE,#B8A898,#A89878)}
+
+/* ── PROCESS ── */
+.process{background:var(--forest);padding:100px 72px;position:relative;overflow:hidden}
+.process-noise{position:absolute;inset:0;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.proc-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:80px}
+.proc-head h2{color:#F6F3EE}
+.proc-head h2 em{color:var(--sage-l)}
+.proc-head p{font-size:14px;line-height:1.9;color:rgba(246,243,238,.5);max-width:320px;font-weight:300}
+.proc-steps{display:flex;flex-direction:column;gap:0}
+.proc-step{display:grid;grid-template-columns:80px 1fr 1fr;gap:40px;align-items:start;padding:36px 0;border-bottom:1px solid rgba(147,184,150,.15);position:relative;transition:padding-left .3s}
+.proc-step:hover{padding-left:12px}
+.proc-step:last-child{border-bottom:none}
+.ps-n{font-family:'DM Serif Display',serif;font-style:italic;font-size:44px;font-weight:400;color:rgba(147,184,150,.25);line-height:1}
+.ps-title{font-family:'DM Serif Display',serif;font-size:24px;font-weight:400;color:#F6F3EE;margin-bottom:8px}
+.ps-sub{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage-l)}
+.ps-desc{font-size:13px;line-height:1.9;color:rgba(246,243,238,.5);font-weight:300}
+
+/* ── CALCULATOR ── */
+.calc{background:var(--sand);padding:100px 72px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.calc-l .sec-tag{margin-bottom:24px}
+.calc-l h2{margin-bottom:20px}
+.calc-l p{font-size:15px;line-height:1.9;color:var(--mid);font-weight:300;margin-bottom:48px}
+.cf{display:flex;flex-direction:column;gap:32px}
+.cf-g label{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--sage);display:flex;justify-content:space-between;margin-bottom:14px}
+.cf-g label span{color:var(--ink);font-size:13px;letter-spacing:0;font-family:'DM Serif Display',serif;font-style:italic}
+input[type=range]{-webkit-appearance:none;width:100%;height:1px;background:var(--lineb);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--forest);border:3px solid var(--sand);box-shadow:0 0 0 1px var(--forest);cursor:none}
+select.cf-sel{width:100%;padding:14px 18px;background:var(--bg);border:1px solid var(--lineb);color:var(--ink);font-family:'Barlow',sans-serif;font-size:14px;outline:none;cursor:none;-webkit-appearance:none;border-radius:0}
+select.cf-sel option{background:var(--bg)}
+.calc-result{background:var(--bg);border:1px solid var(--lineb);padding:48px}
+.cr-tag{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--sage);margin-bottom:24px}
+.cr-price{font-family:'DM Serif Display',serif;font-size:clamp(44px,5vw,68px);font-weight:400;font-style:italic;color:var(--forest);margin-bottom:6px;line-height:1;transition:all .3s}
+.cr-curr{font-size:.55em;font-style:normal;vertical-align:super}
+.cr-sub{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);margin-bottom:36px}
+.cr-divider{height:1px;background:var(--line);margin-bottom:28px}
+.cr-rows{display:flex;flex-direction:column;gap:16px;margin-bottom:40px}
+.cr-row{display:flex;justify-content:space-between;font-size:13px}
+.cr-row-l{color:var(--mid)}
+.cr-row-r{color:var(--ink);font-weight:500}
+.calc-cta{width:100%;padding:18px;background:var(--forest);color:var(--bg);font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:none;cursor:none;transition:background .25s}
+.calc-cta:hover{background:var(--sage)}
+
+/* ── CONTACT ── */
+.contact{display:grid;grid-template-columns:1fr 1fr;min-height:680px}
+.contact-l{background:var(--forest);padding:80px 72px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.cl-top h2{color:#F6F3EE;margin-bottom:20px}
+.cl-top h2 em{color:var(--sage-l)}
+.cl-top p{font-size:15px;line-height:1.9;color:rgba(246,243,238,.55);font-weight:300;max-width:380px}
+.cl-contacts{display:flex;flex-direction:column;gap:28px;margin-top:48px}
+.cl-c{display:flex;align-items:center;gap:20px}
+.cl-c-icon{width:44px;height:44px;border:1px solid rgba(147,184,150,.3);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.cl-c-t{font-size:15px;color:#F6F3EE}
+.cl-c-l{font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage-l);margin-bottom:2px}
+.contact-leaf{position:absolute;bottom:-40px;right:-40px;opacity:.07}
+.contact-r{background:var(--bg);padding:80px 72px;display:flex;flex-direction:column;justify-content:center}
+.contact-r .sec-tag{margin-bottom:32px}
+.cf-r{display:flex;flex-direction:column;gap:0}
+.cf-field{border-bottom:1px solid var(--lineb);position:relative;margin-bottom:0}
+.cf-field input,.cf-field textarea{width:100%;padding:20px 0;background:transparent;border:none;outline:none;font-family:'Barlow',sans-serif;font-size:15px;color:var(--ink);font-weight:300}
+.cf-field textarea{height:100px;resize:none}
+.cf-field input::placeholder,.cf-field textarea::placeholder{color:rgba(94,97,88,.4)}
+.cf-field::after{content:'';position:absolute;bottom:-1px;left:0;width:0;height:1px;background:var(--forest);transition:width .4s ease}
+.cf-field:focus-within::after{width:100%}
+.cf-submit{margin-top:32px;padding:18px 0;background:transparent;border:1px solid var(--forest);color:var(--forest);font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:none;transition:background .25s, color .25s}
+.cf-submit:hover{background:var(--forest);color:var(--bg)}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:48px 72px;display:flex;justify-content:space-between;align-items:center}
+.f-logo{font-family:'DM Serif Display',serif;font-style:italic;font-size:22px;color:var(--bg);text-decoration:none}
+.f-links{display:flex;gap:32px}
+.f-links a{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,243,238,.3);text-decoration:none;transition:color .2s}
+.f-links a:hover{color:var(--sage-l)}
+.f-copy{font-size:12px;color:rgba(246,243,238,.15);font-family:'Barlow Condensed',sans-serif;letter-spacing:.06em}
+
+/* ── SHARED ── */
+.sec-tag{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--sage);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.sec-tag::before{content:'';display:block;width:24px;height:1px;background:var(--sage)}
+h2{font-family:'DM Serif Display',serif;font-size:clamp(36px,4.5vw,60px);font-weight:400;line-height:1.1;color:var(--ink)}
+h2 em{font-style:italic;color:var(--forest)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease, transform .9s ease}
+.reveal.on{opacity:1;transform:none}
+.reveal-l{opacity:0;transform:translateX(-24px);transition:opacity .9s ease, transform .9s ease}
+.reveal-l.on{opacity:1;transform:none}
+.reveal-r{opacity:0;transform:translateX(24px);transition:opacity .9s ease, transform .9s ease}
+.reveal-r.on{opacity:1;transform:none}
+
+/* ── ANIMATIONS ── */
+@keyframes clipUp{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0% 0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes mqr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  nav{padding:20px 24px}nav.s{padding:16px 24px}nav::after{left:24px;right:24px}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero-r{display:none}
+  .hero-l{padding:120px 24px 60px}
+  .acc-head,.calc-grid,.contact,.proc-step{grid-template-columns:1fr}
+  .contact-l{padding:60px 24px}
+  .contact-r{padding:60px 24px}
+  .acc-content{grid-template-columns:1fr}
+  .manifesto,.accordion-sec,.works,.process,.calc{padding:80px 24px}
+  .works{padding:80px 0 80px 24px}
+  .works-scroll{padding-right:24px}
+  footer{flex-direction:column;gap:24px;text-align:center;padding:40px 24px}
+  .f-links{flex-wrap:wrap;justify-content:center}
+  .proc-step{padding:28px 0}
+}
+</style>
+</head>
+<body>
+
+<div id="c"></div>
+<div id="cr"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">Flora</a>
+  <div class="nav-r">
+    <ul class="nav-links">
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#works">Проекты</a></li>
+      <li><a href="#calc">Стоимость</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+    <button class="nav-cta">Записаться</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-l">
+    <div class="h-pretag">Ландшафтный дизайн · Санкт-Петербург и удалённо</div>
+    <div class="hero-headline">
+      <div class="hl-row"><span class="hl-inner hl-r1">ВАШИ</span></div>
+      <div class="hl-row"><span class="hl-inner hl-r2">участки</span></div>
+      <div class="hl-row"><span class="hl-inner hl-r3">ЖИВУТ</span></div>
+    </div>
+    <p class="hero-desc">Проектируем сложные участки с любым рельефом. Перепады высот, лесные зоны, затопляемые территории — превращаем особенности в достоинства.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-fill">Обсудить проект</a>
+      <a href="#works" class="btn-line">Смотреть работы <span>→</span></a>
+    </div>
+    <div class="hero-footnote">
+      <div class="hfn"><span class="hfn-n" data-count="50">0+</span><span class="hfn-l">Проектов</span></div>
+      <div class="hfn"><span class="hfn-n" data-count="3">0+</span><span class="hfn-l">Года опыта</span></div>
+      <div class="hfn"><span class="hfn-n" data-count="100">0</span><span class="hfn-l">% Уникальных решений</span></div>
+    </div>
+  </div>
+
+  <!-- BOTANICAL SVG -->
+  <div class="hero-r">
+    <div class="botanical-wrap">
+      <svg viewBox="0 0 500 580" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer decorative ring -->
+        <circle class="bp-c" cx="250" cy="278" r="218"/>
+        <!-- Inner ring -->
+        <circle class="bp" style="stroke:var(--sage-l);stroke-width:.4;stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 3s 1.6s ease forwards;opacity:.3" cx="250" cy="278" r="195"/>
+
+        <!-- Main central stem -->
+        <path class="bp bp1" d="M250,540 C249,490 252,440 248,390 C244,340 250,285 248,230 C246,175 250,130 252,80"/>
+
+        <!-- Large fern frond LEFT bottom -->
+        <path class="bp bp2" d="M248,460 C228,448 205,438 182,434 C160,430 145,432 138,440 C152,434 172,434 195,438 C218,442 240,452 248,460"/>
+        <!-- Large fern frond RIGHT bottom -->
+        <path class="bp bp2" style="animation-delay:2s" d="M250,455 C268,443 289,433 312,429 C335,425 350,427 358,436 C344,428 324,428 302,433 C280,437 262,447 250,455"/>
+
+        <!-- Mid-left leaf -->
+        <path class="bp bp3" d="M246,380 C218,364 190,352 164,352 C148,352 138,358 134,368 C148,360 166,358 192,360 C218,362 240,374 246,380"/>
+        <!-- Stem to mid-left -->
+        <path class="bp bp3" style="stroke-width:1;animation-delay:2.2s" d="M248,380 C230,368 208,358 184,354"/>
+
+        <!-- Mid-right leaf -->
+        <path class="bp bp3" style="animation-delay:2.2s" d="M252,375 C276,360 302,349 326,349 C342,349 352,355 356,365 C344,357 326,355 302,357 C278,360 258,372 252,375"/>
+        <!-- Stem to mid-right -->
+        <path class="bp bp3" style="stroke-width:1;animation-delay:2.4s" d="M250,376 C265,364 286,354 308,351"/>
+
+        <!-- Upper left leaf -->
+        <path class="bp bp4" d="M246,290 C226,276 204,268 184,268 C170,268 160,273 156,281 C168,274 184,272 204,274 C224,276 242,286 246,290"/>
+        <!-- Upper right leaf -->
+        <path class="bp bp4" style="animation-delay:2.6s" d="M252,286 C270,273 290,265 310,265 C324,265 334,270 338,278 C326,271 310,269 290,271 C270,274 254,283 252,286"/>
+
+        <!-- Top small leaves -->
+        <path class="bp bp5" d="M248,210 C236,200 222,194 210,194 C202,194 196,198 194,204 C202,199 212,197 226,199 C240,201 246,208 248,210"/>
+        <path class="bp bp5" style="animation-delay:2.9s" d="M252,207 C264,197 278,191 290,192 C298,192 304,196 306,202 C298,197 288,196 274,197 C260,199 254,204 252,207"/>
+
+        <!-- Small decorative circles / seeds -->
+        <circle class="bp-d" cx="252" cy="80" r="3" style="animation-delay:3.4s"/>
+        <circle class="bp-d" cx="138" cy="440" r="2.5" style="animation-delay:3.5s"/>
+        <circle class="bp-d" cx="358" cy="436" r="2.5" style="animation-delay:3.6s"/>
+        <circle class="bp-d" cx="134" cy="368" r="2" style="animation-delay:3.7s;fill:var(--terra)"/>
+        <circle class="bp-d" cx="356" cy="365" r="2" style="animation-delay:3.8s;fill:var(--terra)"/>
+        <circle class="bp-d" cx="156" cy="281" r="2" style="animation-delay:3.9s"/>
+        <circle class="bp-d" cx="338" cy="278" r="2" style="animation-delay:4.0s"/>
+
+        <!-- Tiny cross marks -->
+        <path class="bp-d" style="stroke:var(--sage-l);stroke-width:.8;animation-delay:3.6s;fill:none" d="M194,204 L200,204 M197,201 L197,207"/>
+        <path class="bp-d" style="stroke:var(--sage-l);stroke-width:.8;animation-delay:3.8s;fill:none" d="M304,202 L310,202 M307,199 L307,205"/>
+
+        <!-- Delicate branch lines -->
+        <line class="bp bp5" style="stroke-dasharray:100;stroke-dashoffset:100;animation-delay:3s;stroke-width:.5;opacity:.5" x1="246" y1="320" x2="210" y2="300"/>
+        <line class="bp bp5" style="stroke-dasharray:100;stroke-dashoffset:100;animation-delay:3.1s;stroke-width:.5;opacity:.5" x1="252" y1="316" x2="288" y2="296"/>
+        <line class="bp bp5" style="stroke-dasharray:80;stroke-dashoffset:80;animation-delay:3.2s;stroke-width:.5;opacity:.5" x1="248" y1="240" x2="222" y2"=225"/>
+        <line class="bp bp5" style="stroke-dasharray:80;stroke-dashoffset:80;animation-delay:3.3s;stroke-width:.5;opacity:.5" x1="250" y1="237" x2="276" y2="222"/>
+
+        <!-- Ground line -->
+        <line class="bp" style="stroke:var(--sage-l);stroke-width:.6;stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.5s 3.5s ease forwards;opacity:.3" x1="120" y1="545" x2="380" y2="545"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mqr">
+  <div class="mqr-t">
+    <span class="mi">Ландшафтный проект <span class="md">◆</span></span>
+    <span class="mi">Сложный рельеф <span class="md">◆</span></span>
+    <span class="mi">3D-визуализация <span class="md">◆</span></span>
+    <span class="mi">Авторский надзор <span class="md">◆</span></span>
+    <span class="mi">Затопляемые участки <span class="md">◆</span></span>
+    <span class="mi">Удалённо по России <span class="md">◆</span></span>
+    <span class="mi">Лесные участки <span class="md">◆</span></span>
+    <span class="mi">Индивидуальный подход <span class="md">◆</span></span>
+    <span class="mi">Ландшафтный проект <span class="md">◆</span></span>
+    <span class="mi">Сложный рельеф <span class="md">◆</span></span>
+    <span class="mi">3D-визуализация <span class="md">◆</span></span>
+    <span class="mi">Авторский надзор <span class="md">◆</span></span>
+    <span class="mi">Затопляемые участки <span class="md">◆</span></span>
+    <span class="mi">Удалённо по России <span class="md">◆</span></span>
+    <span class="mi">Лесные участки <span class="md">◆</span></span>
+    <span class="mi">Индивидуальный подход <span class="md">◆</span></span>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section class="manifesto reveal">
+  <div class="mf-bg-text">ПРИРОДА</div>
+  <div class="manifesto-inner">
+    <div class="mf-label">Наша философия</div>
+    <p class="mf-q">Мы не украшаем участки.<br>Мы создаём <em>места</em>, куда хочется<br>возвращаться снова и снова.</p>
+    <div class="mf-line"></div>
+  </div>
+</section>
+
+<!-- SERVICES ACCORDION -->
+<section class="accordion-sec" id="services">
+  <div class="acc-head">
+    <div class="reveal-l">
+      <div class="sec-tag">Услуги</div>
+      <h2>Что мы<br><em>делаем</em></h2>
+    </div>
+    <p class="reveal-r">Каждый участок уникален. Мы подбираем решение под ваши условия — будь то сложный рельеф или нестандартная форма.</p>
+  </div>
+  <div class="acc-list reveal">
+    <div class="acc-item">
+      <button class="acc-trigger">
+        <span class="acc-t-num">01</span>
+        <span class="acc-t-label">Полный ландшафтный проект</span>
+        <span class="acc-t-price">от 40 000 ₽</span>
+        <span class="acc-t-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-content">
+          <p class="acc-desc">Разрабатываем полный пакет проектной документации: генплан, дендроплан, разбивочные чертежи, посадочную ведомость, спецификации. Всё что нужно для реализации без вопросов.</p>
+          <div class="acc-includes">
+            <div class="acc-inc-item">Замер и анализ участка</div>
+            <div class="acc-inc-item">Концепция и эскиз</div>
+            <div class="acc-inc-item">3 итерации правок</div>
+            <div class="acc-inc-item">Полный комплект документов</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger">
+        <span class="acc-t-num">02</span>
+        <span class="acc-t-label">3D-визуализация</span>
+        <span class="acc-t-price">от 15 000 ₽</span>
+        <span class="acc-t-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-content">
+          <p class="acc-desc">Фотореалистичные рендеры будущего сада. Вы увидите результат ещё до начала работ, сможете согласовать каждую деталь и вносить изменения без лишних трат.</p>
+          <div class="acc-includes">
+            <div class="acc-inc-item">До 5 ракурсов</div>
+            <div class="acc-inc-item">Летний и зимний вид</div>
+            <div class="acc-inc-item">Дневное и вечернее освещение</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger">
+        <span class="acc-t-num">03</span>
+        <span class="acc-t-label">Авторский надзор</span>
+        <span class="acc-t-price">от 5 000 ₽ / выезд</span>
+        <span class="acc-t-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-content">
+          <p class="acc-desc">Контролируем ход строительства на каждом этапе. Решаем возникающие вопросы, следим за точным соответствием проекту, оперативно вносим корректировки.</p>
+          <div class="acc-includes">
+            <div class="acc-inc-item">Выезды по расписанию</div>
+            <div class="acc-inc-item">Консультации онлайн</div>
+            <div class="acc-inc-item">Отчёты по каждому этапу</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger">
+        <span class="acc-t-num">04</span>
+        <span class="acc-t-label">Удалённое проектирование</span>
+        <span class="acc-t-price">от 30 000 ₽</span>
+        <span class="acc-t-icon">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-content">
+          <p class="acc-desc">Полноценный ландшафтный проект онлайн для клиентов по всей России. Работаем по фотографиям, замерам и видеозвонкам — расстояние не преграда.</p>
+          <div class="acc-includes">
+            <div class="acc-inc-item">Онлайн-консультация</div>
+            <div class="acc-inc-item">Работа по фото и план-схеме</div>
+            <div class="acc-inc-item">Все регионы России</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS HORIZONTAL -->
+<section class="works" id="works">
+  <div class="works-head reveal">
+    <div>
+      <div class="sec-tag">Проекты</div>
+      <h2>Наши <em>работы</em></h2>
+    </div>
+    <p>Тяните вправо, чтобы увидеть больше проектов</p>
+  </div>
+  <div class="works-scroll" id="wscroll">
+    <div class="wcard reveal">
+      <div class="wcard-img"><div class="wcard-img-inner wg1"></div><div class="wcard-overlay"></div><span class="wcard-tag">Сложный рельеф</span></div>
+      <div class="wcard-info"><div class="wcard-title">Терrasа на склоне</div><div class="wcard-meta">Всеволожск · 22 сотки · 2024</div></div>
+    </div>
+    <div class="wcard reveal">
+      <div class="wcard-img"><div class="wcard-img-inner wg2"></div><div class="wcard-overlay"></div><span class="wcard-tag">Лесной</span></div>
+      <div class="wcard-info"><div class="wcard-title">Сад среди сосен</div><div class="wcard-meta">Карелия · 35 соток · 2024</div></div>
+    </div>
+    <div class="wcard reveal">
+      <div class="wcard-img"><div class="wcard-img-inner wg3"></div><div class="wcard-overlay"></div><span class="wcard-tag">Удалённо</span></div>
+      <div class="wcard-info"><div class="wcard-title">Геометрический сад</div><div class="wcard-meta">Москва · 14 соток · 2023</div></div>
+    </div>
+    <div class="wcard reveal">
+      <div class="wcard-img"><div class="wcard-img-inner wg4"></div><div class="wcard-overlay"></div><span class="wcard-tag">У воды</span></div>
+      <div class="wcard-info"><div class="wcard-title">Прибрежный ландшафт</div><div class="wcard-meta">Выборг · 28 соток · 2023</div></div>
+    </div>
+    <div class="wcard reveal">
+      <div class="wcard-img"><div class="wcard-img-inner wg5"></div><div class="wcard-overlay"></div><span class="wcard-tag">Затопляемый</span></div>
+      <div class="wcard-info"><div class="wcard-title">Водный сад</div><div class="wcard-meta">Ленинградская обл. · 18 соток · 2024</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="proc-head reveal">
+    <div>
+      <div class="sec-tag" style="color:var(--sage-l)">
+        <span style="background:var(--sage-l)"></span>Как работаем
+      </div>
+      <h2>Путь к <em>вашему</em><br>саду</h2>
+    </div>
+    <p class="reveal-r">Прозрачный процесс без сюрпризов. Вы всегда знаете, что происходит и что будет дальше.</p>
+  </div>
+  <div class="proc-steps">
+    <div class="proc-step reveal">
+      <div class="ps-n">01</div>
+      <div><div class="ps-title">Знакомство</div><div class="ps-sub">Бесплатно · 30 минут</div></div>
+      <div class="ps-desc">Созвон или встреча на участке. Рассказываете о пожеланиях, обсуждаем бюджет и сроки. Формируем задачу.</div>
+    </div>
+    <div class="proc-step reveal">
+      <div class="ps-n">02</div>
+      <div><div class="ps-title">Исследование</div><div class="ps-sub">1–3 дня</div></div>
+      <div class="ps-desc">Замер участка, анализ рельефа, почвы, освещённости. Изучаем соседние объекты и ограничения.</div>
+    </div>
+    <div class="proc-step reveal">
+      <div class="ps-n">03</div>
+      <div><div class="ps-title">Концепция</div><div class="ps-sub">1–2 недели</div></div>
+      <div class="ps-desc">Эскизы, настроенческие коллажи, первые планировочные решения. Согласовываем направление до деталей.</div>
+    </div>
+    <div class="proc-step reveal">
+      <div class="ps-n">04</div>
+      <div><div class="ps-title">Проектирование</div><div class="ps-sub">2–6 недель</div></div>
+      <div class="ps-desc">Полный пакет документации и 3D-визуализация. Три раунда правок — всё до вашего полного одобрения.</div>
+    </div>
+    <div class="proc-step reveal">
+      <div class="ps-n">05</div>
+      <div><div class="ps-title">Реализация</div><div class="ps-sub">По договору</div></div>
+      <div class="ps-desc">Авторский надзор, помощь с подрядчиками, контроль каждого этапа строительства.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="calc" id="calc">
+  <div class="calc-grid">
+    <div class="calc-l reveal-l">
+      <div class="sec-tag">Стоимость</div>
+      <h2>Считаем <em>честно</em></h2>
+      <p>Укажите параметры участка — получите ориентир прямо сейчас. Точная стоимость — после первичной консультации.</p>
+      <div class="cf">
+        <div class="cf-g">
+          <label>Площадь участка <span id="av">15 соток</span></label>
+          <input type="range" id="ar" min="4" max="100" value="15">
+        </div>
+        <div class="cf-g">
+          <label>Тип участка</label>
+          <select class="cf-sel" id="ts">
+            <option value="1.0">Ровный стандартный</option>
+            <option value="1.45">Перепад высот / Склон</option>
+            <option value="1.35">Затопляемый</option>
+            <option value="1.25">Лесной</option>
+            <option value="1.6">Несколько сложностей</option>
+          </select>
+        </div>
+        <div class="cf-g">
+          <label>Состав услуги</label>
+          <select class="cf-sel" id="ss">
+            <option value="1.0">Концепция + Генплан</option>
+            <option value="1.65">Полный проект</option>
+            <option value="2.15">Полный проект + 3D</option>
+            <option value="0.45">Консультация</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="calc-result reveal-r">
+      <div class="cr-tag">Предварительная стоимость</div>
+      <div class="cr-price"><span class="cr-curr">от</span> <span id="cp">62 000</span> <span class="cr-curr">₽</span></div>
+      <div class="cr-sub">Ориентировочно · Уточняется на консультации</div>
+      <div class="cr-divider"></div>
+      <div class="cr-rows">
+        <div class="cr-row"><span class="cr-row-l">Площадь</span><span class="cr-row-r" id="rr-a">15 соток</span></div>
+        <div class="cr-row"><span class="cr-row-l">Срок разработки</span><span class="cr-row-r" id="rr-t">4–6 недель</span></div>
+        <div class="cr-row"><span class="cr-row-l">Правки</span><span class="cr-row-r">3 итерации включены</span></div>
+        <div class="cr-row"><span class="cr-row-l">Формат</span><span class="cr-row-r">Онлайн + выезд</span></div>
+      </div>
+      <button class="calc-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Обсудить проект →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-l reveal-l">
+    <div class="cl-top">
+      <div class="sec-tag" style="color:var(--sage-l)"><span style="background:var(--sage-l)"></span>Контакты</div>
+      <h2>Начнём<br><em>разговор</em></h2>
+      <p>Первичная консультация бесплатно. Расскажите об участке — ответим в течение нескольких часов.</p>
+      <div class="cl-contacts">
+        <div class="cl-c"><div class="cl-c-icon">📞</div><div><div class="cl-c-l">Телефон</div><div class="cl-c-t">+7 (921) 000-00-00</div></div></div>
+        <div class="cl-c"><div class="cl-c-icon">✉</div><div><div class="cl-c-l">Email</div><div class="cl-c-t">hello@flora-design.ru</div></div></div>
+        <div class="cl-c"><div class="cl-c-icon">💬</div><div><div class="cl-c-l">Telegram</div><div class="cl-c-t">@flora_landscape</div></div></div>
+      </div>
+    </div>
+    <!-- Botanical decoration -->
+    <div class="contact-leaf">
+      <svg width="280" height="320" viewBox="0 0 500 580" fill="none">
+        <circle cx="250" cy="278" r="218" stroke="#93B896" stroke-width=".6"/>
+        <path d="M250,540 C249,490 252,440 248,390 C244,340 250,285 248,230" stroke="#93B896" stroke-width="1.2"/>
+        <path d="M248,460 C228,448 205,438 182,434 C160,430 145,432 138,440 C152,434 172,434 195,438 C218,442 240,452 248,460" stroke="#93B896" stroke-width=".8"/>
+        <path d="M250,455 C268,443 289,433 312,429 C335,425 350,427 358,436 C344,428 324,428 302,433 C280,437 262,447 250,455" stroke="#93B896" stroke-width=".8"/>
+      </svg>
+    </div>
+  </div>
+  <div class="contact-r reveal-r">
+    <div class="sec-tag">Оставить заявку</div>
+    <div class="cf-r">
+      <div class="cf-field"><input type="text" placeholder="Ваше имя"></div>
+      <div class="cf-field"><input type="tel" placeholder="Телефон или Telegram"></div>
+      <div class="cf-field"><input type="text" placeholder="Площадь участка (сотки)"></div>
+      <div class="cf-field"><textarea placeholder="Расскажите об участке: тип, сложности, пожелания..."></textarea></div>
+      <button class="cf-submit">Отправить заявку →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="f-logo">Flora</a>
+  <div class="f-links">
+    <a href="#services">Услуги</a>
+    <a href="#works">Проекты</a>
+    <a href="#calc">Стоимость</a>
+    <a href="#process">Процесс</a>
+    <a href="#contact">Контакты</a>
+  </div>
+  <div class="f-copy">© 2026 новый пример ландшафт</div>
+</footer>
+
+<script>
+/* CURSOR */
+const el_c=document.getElementById('c'), el_cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;el_c.style.cssText=`left:${mx-4}px;top:${my-4}px`});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;el_cr.style.cssText=`left:${rx-18}px;top:${ry-18}px`;requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.wcard,.acc-trigger,.proc-step').forEach(e=>{
+  e.addEventListener('mouseenter',()=>{el_c.classList.add('h');el_cr.classList.add('h')});
+  e.addEventListener('mouseleave',()=>{el_c.classList.remove('h');el_cr.classList.remove('h')});
+});
+
+/* NAV */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('s',scrollY>80));
+
+/* REVEAL */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>io.observe(el));
+
+/* COUNTER */
+function animCount(el,target,suffix){
+  const dur=1800,step=20,steps=dur/step;
+  let i=0;
+  const t=setInterval(()=>{
+    i++;
+    el.textContent=Math.round(target*(i/steps))+suffix;
+    if(i>=steps){el.textContent=target+suffix;clearInterval(t)}
+  },step);
+}
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    document.querySelectorAll('[data-count]').forEach(el=>{
+      const v=+el.getAttribute('data-count');
+      const s=el.textContent.includes('%')?'%':'+';
+      animCount(el,v,s);
+    });
+    cio.disconnect();
+  }
+}),{threshold:.5});
+const fnt=document.querySelector('.hero-footnote');
+if(fnt)cio.observe(fnt);
+
+/* ACCORDION */
+document.querySelectorAll('.acc-trigger').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.closest('.acc-item');
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.acc-item').forEach(i=>i.classList.remove('open'));
+    if(!isOpen)item.classList.add('open');
+  });
+});
+
+/* CALCULATOR */
+const ar=document.getElementById('ar'),ts=document.getElementById('ts'),ss=document.getElementById('ss');
+function calc(){
+  const a=+ar.value,t=+ts.value,s=+ss.value;
+  document.getElementById('av').textContent=a+' соток';
+  document.getElementById('rr-a').textContent=a+' соток';
+  const base=Math.max(25000,a*2600*t*s);
+  const p=Math.round(base/1000)*1000;
+  document.getElementById('cp').textContent=p.toLocaleString('ru');
+  const wk=a<8?'1–2 недели':a<15?'2–3 недели':a<30?'4–6 недель':a<60?'6–10 недель':'10–14 недель';
+  document.getElementById('rr-t').textContent=wk;
+}
+ar.addEventListener('input',calc);ts.addEventListener('change',calc);ss.addEventListener('change',calc);
+
+/* HORIZONTAL DRAG SCROLL */
+const ws=document.getElementById('wscroll');
+let isDown=false,startX,scrollLeft;
+ws.addEventListener('mousedown',e=>{isDown=true;startX=e.pageX-ws.offsetLeft;scrollLeft=ws.scrollLeft;ws.style.cursor='grabbing'});
+ws.addEventListener('mouseleave',()=>{isDown=false;ws.style.cursor='grab'});
+ws.addEventListener('mouseup',()=>{isDown=false;ws.style.cursor='grab'});
+ws.addEventListener('mousemove',e=>{if(!isDown)return;e.preventDefault();const x=e.pageX-ws.offsetLeft;ws.scrollLeft=scrollLeft-(x-startX)*1.2});
+</script>
+</body>
+</html>
